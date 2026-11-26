@@ -606,15 +606,19 @@
       var ins = row.querySelector('.rank-ins');
       var collarSpan = ins && ins.querySelector('.collar-view');
       var badgeSpan = ins && ins.querySelector('.badge-view');
-      out.push({
+      var base = {
         kind: 'rank', grade: g,
         title: txt(row.querySelector('.rank-title')),
-        abbr: txt(row.querySelector('.rank-abbr')),
-        ins: txt(collarSpan || ins),
-        badgeText: txt(badgeSpan),
-        collar: row.querySelector('svg.ins-tile:not(.badge-view), .ins-none:not(.badge-view)'),
-        badge: row.querySelector('svg.ins-tile.badge-view')
-      });
+        abbr: txt(row.querySelector('.rank-abbr'))
+      };
+      var collarNode = row.querySelector('svg.ins-tile:not(.badge-view), .ins-none:not(.badge-view)');
+      var badgeNode = row.querySelector('svg.ins-tile.badge-view');
+      if (badgeNode) {
+        out.push(Object.assign({}, base, { variant: 'collar', ins: txt(collarSpan || ins), tile: collarNode }));
+        out.push(Object.assign({}, base, { variant: 'badge', ins: txt(badgeSpan), tile: badgeNode }));
+      } else {
+        out.push(Object.assign({}, base, { variant: '', ins: txt(collarSpan || ins), tile: collarNode }));
+      }
     });
     return out;
   }
@@ -638,10 +642,10 @@
     f.appendChild(mk('figcaption', '', label));
     return f;
   }
-  function tiles(c, both) {
+  function vlabel(c) { return c.variant === 'badge' ? 'Sleeve badge' : (c.variant === 'collar' ? 'Collar device' : 'Insignia'); }
+  function tiles(c, labeled) {
     var box = mk('div', 'fc-tiles');
-    if (c.collar) box.appendChild(tile(c.collar, both && c.badge ? 'Collar' : 'Insignia'));
-    if (both && c.badge) box.appendChild(tile(c.badge, 'Sleeve badge'));
+    if (c.tile) box.appendChild(tile(c.tile, labeled ? vlabel(c) : ''));
     return box;
   }
   function render() {
@@ -688,25 +692,23 @@
     }
     if (c.mode === 'pic') {
       if (!back) {
-        stage.appendChild(mk('div', 'fc-prompt', 'What rank is this?'));
+        stage.appendChild(mk('div', 'fc-prompt', 'What rank is this?' + (c.variant ? ' (' + vlabel(c).toLowerCase() + ')' : '')));
         stage.appendChild(tiles(c, false));
       } else {
-        stage.appendChild(mk('div', 'fc-prompt', c.grade));
+        stage.appendChild(mk('div', 'fc-prompt', c.grade + (c.variant ? ' · ' + vlabel(c) : '')));
         stage.appendChild(mk('div', 'fc-big', c.title + (c.abbr ? ' (' + c.abbr + ')' : '')));
         stage.appendChild(mk('div', 'fc-text', c.ins));
-        if (c.badgeText) stage.appendChild(mk('div', 'fc-sub', 'Sleeve badge: ' + c.badgeText));
-        stage.appendChild(tiles(c, true));
+        stage.appendChild(tiles(c, false));
       }
     } else {
       if (!back) {
         stage.appendChild(mk('div', 'fc-prompt', c.grade + (c.abbr ? ' · ' + c.abbr : '')));
         stage.appendChild(mk('div', 'fc-big', c.title));
-        stage.appendChild(mk('div', 'fc-sub', 'What does the insignia look like?'));
+        stage.appendChild(mk('div', 'fc-sub', 'What does the ' + (c.variant === 'badge' ? 'sleeve badge' : (c.variant === 'collar' ? 'collar device' : 'insignia')) + ' look like?'));
       } else {
-        stage.appendChild(mk('div', 'fc-prompt', 'Insignia'));
+        stage.appendChild(mk('div', 'fc-prompt', vlabel(c)));
         stage.appendChild(mk('div', 'fc-text', c.ins));
-        if (c.badgeText) stage.appendChild(mk('div', 'fc-sub', 'Sleeve badge: ' + c.badgeText));
-        stage.appendChild(tiles(c, true));
+        stage.appendChild(tiles(c, false));
       }
     }
   }
