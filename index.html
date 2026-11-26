@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NM Special Warfare Binder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    /* Layout: sticky four-tab binder; navy field, brass accent, one column of cards. */
+    --bg: #edf1f7;
+    --hdr-top: #e1e9f4;
+    --card: #ffffff;
+    --card-head: #e4ebf5;
+    --card-edge: #cdd8e8;
+    --hair: rgba(16, 32, 58, 0.10);
+    --text: #1c2b44;
+    --muted: #566a8a;
+    --ink-strong: #0c1a30;
+    --signal: #10203a;
+    --gold: #8a6a12;
+    --anchor: #b7c6de;
+    --tag-lift: #2c62ad;
+    --font-display: 'Bebas Neue', 'Arial Narrow', Impact, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    color-scheme: light;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0a1628; --hdr-top: #060f1e; --card: #1c2e4a; --card-head: #15233a; --card-edge: #243550;
+      --hair: rgba(255, 255, 255, 0.06); --text: #dce6f5; --muted: #8fa3c0; --ink-strong: #f0f4ff;
+      --signal: #e8f0fe; --gold: #c9a84c; --anchor: #2b4570; --tag-lift: #5b8fd6;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a1628; --hdr-top: #060f1e; --card: #1c2e4a; --card-head: #15233a; --card-edge: #243550;
+    --hair: rgba(255, 255, 255, 0.06); --text: #dce6f5; --muted: #8fa3c0; --ink-strong: #f0f4ff;
+    --signal: #e8f0fe; --gold: #c9a84c; --anchor: #2b4570; --tag-lift: #5b8fd6;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    padding-inline: 1rem;
+    padding-block: 0 4rem;
+  }
+  .wrap { max-width: 1100px; margin-inline: auto; }
+  button { font: inherit; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+  /* header */
+  .masthead {
+    margin-inline: -1rem;
+    padding: 2rem 1rem 1.2rem;
+    background: linear-gradient(180deg, var(--hdr-top) 0%, var(--bg) 100%);
+    border-bottom: 2px solid var(--gold);
+  }
+  .masthead .wrap { display: grid; gap: 0.4rem; }
+  .rank-badge {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 8vw, 4.2rem);
+    letter-spacing: 0.04em;
+    color: var(--ink-strong);
+    line-height: 1;
+    text-wrap: balance;
+  }
+  h1 span { color: var(--gold); }
+  .tagline { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+  /* tabs */
+  .tabbar {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 5;
+    margin-inline: -1rem;
+    padding-inline: 1rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--card-edge);
+  }
+  .tabs { display: flex; gap: 0.25rem; max-width: 1100px; margin-inline: auto; overflow-x: auto; }
+  .tab {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    padding: 0.85rem 0.6rem;
+    background: none;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .tab:hover { color: var(--ink-strong); }
+  .tab[aria-selected="true"] { color: var(--ink-strong); border-bottom-color: var(--gold); }
+
+  /* panels */
+  .panel { display: grid; gap: 1rem; padding-top: 1.5rem; }
+
+  /* cards */
+  .card, .principles {
+    background: var(--card);
+    border: 1px solid var(--card-edge);
+    border-radius: 6px;
+    overflow: hidden;
+    min-width: 0;
+  }
+  .card-header {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.4rem 0.8rem;
+    padding: 0.75rem 1rem;
+    background: var(--card-head);
+    border-bottom: 1px solid var(--hair);
+  }
+  .card-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: 0.07em;
+    color: var(--ink-strong);
+  }
+  .card-sub { font-size: 0.78rem; color: var(--muted); flex-basis: 100%; }
+  .card-body { padding: 0.9rem 1rem 1rem; }
+  .note {
+    font-size: 0.78rem; color: var(--muted); margin: 0.8rem 0 0; padding-top: 0.6rem;
+    border-top: 1px solid var(--hair); font-style: italic;
+  }
+
+  .principles { padding: 1.4rem 1.4rem 1.2rem; border-top: 2px solid var(--gold); }
+  .principles h2 {
+    margin: 0 0 1rem;
+    font-family: var(--font-display); font-weight: 400; font-size: 1.5rem;
+    letter-spacing: 0.06em; color: var(--ink-strong);
+  }
+  .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .principle { border-left: 2px solid var(--anchor); padding-left: 0.8rem; min-width: 0; }
+  .principle strong { display: block; font-size: 0.82rem; font-weight: 600; color: var(--gold); margin-bottom: 0.2rem; }
+  .principle span { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* phone: four equal tabs, labels wrap instead of crowding */
+  @media (max-width: 600px) {
+    .tabs { gap: 0; }
+    .tab {
+      flex: 1 1 0; white-space: normal; text-align: center; line-height: 1.2;
+      padding: 0.6rem 0.2rem; font-size: 0.76rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .principles { padding: 1.1rem 1rem; }
+  }
+
+  /* flashcards */
+  .fc-controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1rem; align-items: center; }
+  .fc-seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .fc-segbtn {
+    background: none; padding: 0.5rem 0.8rem; cursor: pointer; color: var(--muted);
+    font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--card-edge); border-radius: 6px;
+  }
+  .fc-segbtn[aria-pressed="true"] { background: var(--gold); color: var(--card); font-weight: 600; }
+  .fc-count { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .fc-stage {
+    min-height: 16rem; display: grid; place-content: center; justify-items: center; gap: 0.7rem;
+    padding: 1.4rem 1rem; text-align: center; cursor: pointer; user-select: none;
+    background: var(--card); border: 1px solid var(--card-edge); border-top: 2px solid var(--gold); border-radius: 6px;
+  }
+  .fc-prompt { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .fc-big { font-family: var(--font-display); font-size: clamp(1.7rem, 7vw, 2.4rem); letter-spacing: 0.05em; color: var(--ink-strong); line-height: 1.1; text-wrap: balance; }
+  .fc-sub { color: var(--muted); font-size: 0.92rem; max-width: 34em; }
+  .fc-text { color: var(--text); font-size: 1.05rem; max-width: 34em; line-height: 1.5; }
+  .fc-tiles { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
+  .fc-tile { margin: 0; display: grid; justify-items: center; gap: 0.3rem; }
+  .fc-tile .ins-tile, .fc-tile .ins-none { width: 112px; height: 112px; }
+  .fc-tile figcaption { font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .fc-hint { font-size: 0.72rem; color: var(--muted); }
+  .fc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .fc-btn {
+    font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.8rem 0.6rem; border-radius: 6px; cursor: pointer; background: var(--card); color: var(--ink-strong);
+    border: 1px solid var(--card-edge);
+  }
+  .fc-btn:hover { border-color: var(--gold); }
+  .fc-btn.primary { background: var(--gold); color: var(--card); border-color: var(--gold); font-weight: 600; }
+  .fc-btn.minor { color: var(--muted); }
+  button, .tab { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .fc-stage { touch-action: pan-y; -webkit-tap-highlight-color: transparent; transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease; will-change: transform; }
+  .fc-btn, .fc-segbtn, .seg-btn, .tab { transition: background-color .12s, border-color .12s, color .12s, transform .08s; }
+  .fc-btn:active, .fc-segbtn:active, .seg-btn:active { transform: scale(0.96); }
+  @media (prefers-reduced-motion: reduce) {
+    .fc-stage, .fc-btn, .fc-segbtn, .seg-btn, .tab { transition: none; }
+  }
+
+  /* ranks */
+  #panel-ranks[data-view="collar"] .badge-view { display: none; }
+  #panel-ranks[data-view="badge"] .collar-view { display: none; }
+  .seg { display: inline-flex; border: 1px solid var(--card-edge); border-radius: 6px; overflow: hidden; margin-bottom: 0.9rem; }
+  .seg-btn {
+    background: none; border: 0; padding: 0.5rem 0.95rem; cursor: pointer; color: var(--muted);
+    font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .seg-btn + .seg-btn { border-left: 1px solid var(--card-edge); }
+  .seg-btn[aria-pressed="true"] { background: var(--gold); color: var(--card); font-weight: 600; }
+  .ins-tile { width: 52px; height: 52px; flex: none; border-radius: 6px; background: #10203a; border: 1px solid var(--card-edge); }
+  .ins-tile.g { --f: #d9b13b; --e: #7a5c0b; }
+  .ins-tile.s { --f: #d3d9e2; --e: #5c6676; }
+  .ins-none {
+    width: 52px; height: 52px; border-radius: 6px; border: 1px dashed var(--card-edge);
+    display: grid; place-items: center; font-family: var(--font-mono); font-size: 0.55rem;
+    letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .fe { fill: var(--f); stroke: var(--e); stroke-width: 1; stroke-linejoin: round; }
+  .vee { fill: none; stroke: var(--f); stroke-width: 2.8; stroke-linejoin: miter; }
+  .stripe { stroke: var(--f); stroke-width: 3.4; }
+  .rank-group {
+    font-family: var(--font-mono); font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin: 1.1rem 0 0.2rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--card-edge);
+  }
+  .rank-group:first-child { margin-top: 0; }
+  .rank-group span { color: var(--muted); letter-spacing: 0.06em; text-transform: none; margin-left: 0.4rem; }
+  .rank-list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .rank-row {
+    display: grid; grid-template-columns: 3.2rem 1fr auto; gap: 0.8rem; align-items: center;
+    padding: 0.65rem 0; border-bottom: 1px solid var(--hair);
+  }
+  .rank-row:last-child { border-bottom: 0; }
+  .rank-grade {
+    font-family: var(--font-display); font-size: 1.45rem; line-height: 1; color: var(--gold);
+    text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .rank-title { font-weight: 600; font-size: 0.92rem; color: var(--ink-strong); }
+  .rank-abbr { font-family: var(--font-mono); font-size: 0.68rem; color: var(--muted); margin-left: 0.5rem; letter-spacing: 0.06em; }
+  .rank-desc { font-size: 0.82rem; color: var(--muted); margin-top: 0.1rem; max-width: 46em; }
+  .rank-ins { font-family: var(--font-mono); font-size: 0.66rem; color: var(--tag-lift); letter-spacing: 0.04em; margin-top: 0.15rem; }
+  .award-list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .award { padding: 0.55rem 0; border-bottom: 1px solid var(--hair); min-width: 0; }
+  .award:last-child { border-bottom: 0; }
+  .award-name { font-weight: 600; font-size: 0.9rem; color: var(--ink-strong); }
+  .award-desc { font-size: 0.8rem; color: var(--muted); max-width: 46em; }
+
+  /* creed */
+  .creed-lines { display: grid; gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+  .creed-lines li {
+    font-size: clamp(1.05rem, 3.6vw, 1.3rem);
+    line-height: 1.55;
+    color: var(--signal);
+    max-width: 38em;
+  }
+  .creed-lines strong { color: var(--gold); font-weight: 600; }
+
+  /* general orders */
+  .orders { list-style: none; margin: 0; padding: 0; display: grid; }
+  .order {
+    display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.8rem; align-items: baseline;
+    padding: 0.8rem 0; border-bottom: 1px solid var(--hair);
+  }
+  .order:last-child { border-bottom: 0; }
+  .order-num {
+    font-family: var(--font-display); font-size: 1.6rem; line-height: 1; color: var(--gold);
+    text-align: right; font-variant-numeric: tabular-nums;
+  }
+  .order-text { font-size: 0.95rem; color: var(--text); line-height: 1.55; max-width: 44em; }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="rank-badge">New Mexico Special Warfare</div>
+    <h1>Special Warfare <span>Binder</span></h1>
+    <p class="tagline">Sailor's Creed, General Orders and Navy ranks in one place.</p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-creed" data-tab="creed" aria-controls="panel-creed" aria-selected="true">Sailor's Creed</button>
+    <button class="tab" role="tab" id="tab-orders" data-tab="orders" aria-controls="panel-orders" aria-selected="false">General Orders</button>
+    <button class="tab" role="tab" id="tab-ranks" data-tab="ranks" aria-controls="panel-ranks" aria-selected="false">Ranks &amp; Recognition</button>
+    <button class="tab" role="tab" id="tab-flash" data-tab="flash" aria-controls="panel-flash" aria-selected="false">Flashcards</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- SAILOR'S CREED -->
+<section class="panel" id="panel-creed" role="tabpanel" aria-labelledby="tab-creed">
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">The Sailor's Creed</div>
+      <div class="card-sub">Recited daily — final version, adopted 1997</div>
+    </div>
+    <div class="card-body">
+      <ul class="creed-lines">
+        <li>I am a United States Sailor.</li>
+        <li>I will support and defend the Constitution of the United States of America and I will obey the orders of those appointed over me.</li>
+        <li>I represent the fighting spirit of the Navy and those who have gone before me to defend freedom and democracy around the world.</li>
+        <li>I proudly serve my country's Navy combat team with <strong>Honor, Courage and Commitment</strong>.</li>
+        <li>I am committed to excellence and the fair treatment of all.</li>
+      </ul>
+      <p class="note">Five lines, short and rhythmic — most recruits have this memorized within a day or two just from repetition in formation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GENERAL ORDERS -->
+<section class="panel" id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">11 General Orders of a Sentry</div>
+      <div class="card-sub">Navy version — you must be able to recite any one, or all, from memory by day 5. Exact wording required.</div>
+    </div>
+    <div class="card-body">
+      <ol class="orders">
+      <li class="order"><span class="order-num">1</span><span class="order-text">To take charge of this post and all government property in view.</span></li>
+      <li class="order"><span class="order-num">2</span><span class="order-text">To walk my post in a military manner, keeping always on the alert, and observing everything that takes place within sight or hearing.</span></li>
+      <li class="order"><span class="order-num">3</span><span class="order-text">To report all violations of orders I am instructed to enforce.</span></li>
+      <li class="order"><span class="order-num">4</span><span class="order-text">To repeat all calls from posts more distant from the guard house than my own.</span></li>
+      <li class="order"><span class="order-num">5</span><span class="order-text">To quit my post only when properly relieved.</span></li>
+      <li class="order"><span class="order-num">6</span><span class="order-text">To receive, obey and pass on to the sentry who relieves me, all orders from the Commanding Officer, Command Duty Officer, Officer of the Deck, and Officers and Petty Officers of the Watch only.</span></li>
+      <li class="order"><span class="order-num">7</span><span class="order-text">To talk to no one except in the line of duty.</span></li>
+      <li class="order"><span class="order-num">8</span><span class="order-text">To give the alarm in case of fire or disorder.</span></li>
+      <li class="order"><span class="order-num">9</span><span class="order-text">To call the Officer of the Deck in any case not covered by instructions.</span></li>
+      <li class="order"><span class="order-num">10</span><span class="order-text">To salute all officers and all colors and standards not cased.</span></li>
+      <li class="order"><span class="order-num">11</span><span class="order-text">To be especially watchful at night, and during the time for challenging, to challenge all persons on or near my post, and to allow no one to pass without proper authority.</span></li>
+      </ol>
+      <p class="note">RDCs will call you out by number at random ("What is the 9th General Order?") — you need instant recall of each one individually, not just start-to-finish memory.</p>
+    </div>
+  </div>
+
+  <div class="principles">
+    <h2>Memorization Tips</h2>
+    <div class="principles-grid">
+      <div class="principle"><strong>Learn Them Now, in DEP</strong><span>Recruits who show up already knowing these cold have a real advantage the first week — everyone else is scrambling to memorize under stress.</span></div>
+      <div class="principle"><strong>Drill Out of Order</strong><span>Don't just practice 1→11 in sequence. Have someone call out random numbers and quiz you — that's exactly how RDCs will test you.</span></div>
+      <div class="principle"><strong>Say It, Don't Just Read It</strong><span>Recite out loud, not silently. The verbal rhythm is what sticks under pressure — reading alone won't hold up when you're nervous.</span></div>
+      <div class="principle"><strong>Chain the Logic</strong><span>Each order follows a sentry's actual job: take charge → stay alert → report issues → communicate → hand off properly → follow the chain of command → stay focused → raise alarms → escalate unknowns → show respect → stay vigilant at night. Understanding the flow makes recall easier than rote memorization alone.</span></div>
+      <div class="principle"><strong>Exact Words Matter</strong><span>“Command Duty Officer” is not interchangeable with “Officer of the Watch.” Memorize the precise phrasing above — close enough doesn't count.</span></div>
+      <div class="principle"><strong>Sailor's Creed First</strong><span>It's shorter and recited constantly in formation, so it usually locks in fast. Get it solid, then put your remaining effort into the General Orders.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKS & RECOGNITION -->
+<section class="panel" id="panel-ranks" role="tabpanel" aria-labelledby="tab-ranks" data-view="collar" hidden>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-star" viewBox="-10 -10 20 20"><polygon class="fe" points="0,-10 2.25,-3.09 9.51,-3.09 3.63,1.18 5.88,8.09 0,3.82 -5.88,8.09 -3.63,1.18 -9.51,-3.09 -2.25,-3.09"/></symbol>
+      <symbol id="i-eagle" viewBox="0 0 48 48">
+        <path class="fe" d="M26 27 L30 18 L36 11 L45 5 L43 11 L45 13 L41 15 L43 18 L38 19 L39 22 L34 23 L34 26 L30 28 Z"/>
+        <path class="fe" d="M22 27 L18 18 L12 11 L3 5 L5 11 L3 13 L7 15 L5 18 L10 19 L9 22 L14 23 L14 26 L18 28 Z"/>
+        <path class="fe" d="M19 31 L17 45 L21 42 L24 46 L27 42 L31 45 L29 31 Z"/>
+        <ellipse class="fe" cx="24" cy="23" rx="5" ry="10"/>
+        <circle class="fe" cx="24" cy="12" r="3.4"/>
+        <path class="fe" d="M26.8 11 L31 12.8 L26.8 14.4 Z"/>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 48 48"><path class="fe" d="M24 6 C27 9 28 11 28 14 C31 13 34 14 36 16 C34 18 32 19 30 19 C33 20 35 23 36 26 C33 27 31 27 29 27 C31 29 32 32 32 35 C29 35 27 34 26 33 L26 41 L22 41 L22 33 C21 34 19 35 16 35 C16 32 17 29 19 27 C17 27 15 27 12 26 C13 23 15 20 18 19 C16 19 14 18 12 16 C14 14 17 13 20 14 C20 11 21 9 24 6 Z"/></symbol>
+      <symbol id="i-anchor" viewBox="0 0 48 48">
+        <g fill="none" stroke="#d9b13b" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="8" r="3.2" stroke-width="2.4"/><path d="M24 11.5 V40"/><path d="M16 17 H32"/><path d="M9 29 C10 41 38 41 39 29"/></g>
+        <path d="M5.5 31 L9 25 L12.5 31 Z" fill="#d9b13b"/><path d="M35.5 31 L39 25 L42.5 31 Z" fill="#d9b13b"/>
+        <text x="24" y="31" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="7" fill="#e4e9f0" stroke="#10203a" stroke-width="0.8" paint-order="stroke">USN</text>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Enlisted Ranks</div>
+      <div class="card-sub">E-1 to E-9 · the backbone of the Navy, from technical contributor to leader</div>
+    </div>
+    <div class="card-body">
+      <div class="seg" role="group" aria-label="Insignia view"><button type="button" class="seg-btn" data-view="collar" aria-pressed="true">Collar</button><button type="button" class="seg-btn" data-view="badge" aria-pressed="false">Sleeve badge</button></div>
+      <div class="rank-group">Junior Enlisted<span>E-1 to E-3</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">E-1</span><div><div><span class="rank-title">Seaman Recruit</span><span class="rank-abbr">SR</span></div><div class="rank-desc">Completes foundational training and learns core values and duties. Where most recruits start at boot camp.</div><div class="rank-ins">No insignia</div></div><div class="ins-none" aria-label="No insignia">none</div></li>
+        <li class="rank-row"><span class="rank-grade">E-2</span><div><div><span class="rank-title">Seaman Apprentice</span><span class="rank-abbr">SA</span></div><div class="rank-desc">Builds technical skills while supporting daily command operations.</div><div class="rank-ins">2 Diagonal Stripes</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Two diagonal stripes"><line class="stripe" x1="15" y1="36" x2="23" y2="12"/><line class="stripe" x1="27" y1="36" x2="35" y2="12"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">E-3</span><div><div><span class="rank-title">Seaman</span><span class="rank-abbr">SN</span></div><div class="rank-desc">Applies training in operational settings with growing independence.</div><div class="rank-ins">3 Diagonal Stripes</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Three diagonal stripes"><line class="stripe" x1="10" y1="36" x2="18" y2="12"/><line class="stripe" x1="22" y1="36" x2="30" y2="12"/><line class="stripe" x1="34" y1="36" x2="42" y2="12"/></svg></li>
+      </ul>
+
+      <div class="rank-group">Petty Officers<span>E-4 to E-6 · first level of enlisted leadership</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">E-4</span><div><div><span class="rank-title">Petty Officer Third Class</span><span class="rank-abbr">PO3</span></div><div class="rank-desc">First step into leadership; supervises junior personnel.</div><div class="rank-ins"><span class="collar-view">Perched Eagle and 1 Chevron</span><span class="badge-view">Perched eagle atop specialty mark and 1 chevron</span></div></div><svg class="ins-tile s collar-view" viewBox="0 0 48 48" role="img" aria-label="Collar device, eagle over one chevron"><use href="#i-eagle" x="11" y="0" width="26" height="26"/><path class="vee" d="M8 30 L24 37 L40 30"/></svg><svg class="ins-tile s badge-view" viewBox="0 0 48 48" role="img" aria-label="Sleeve rating badge, one chevron"><use href="#i-eagle" x="14" y="-2" width="20" height="20"/><circle cx="24" cy="23" r="3.2" fill="none" stroke="var(--f)" stroke-width="1.6"/><path class="vee" d="M8 31 L24 38 L40 31"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">E-5</span><div><div><span class="rank-title">Petty Officer Second Class</span><span class="rank-abbr">PO2</span></div><div class="rank-desc">Oversees work centers and mentors junior Sailors.</div><div class="rank-ins"><span class="collar-view">Perched Eagle and 2 Chevrons</span><span class="badge-view">Perched eagle atop specialty mark and 2 chevrons</span></div></div><svg class="ins-tile s collar-view" viewBox="0 0 48 48" role="img" aria-label="Collar device, eagle over two chevrons"><use href="#i-eagle" x="11" y="-1" width="26" height="26"/><path class="vee" d="M8 27 L24 34 L40 27 M8 34 L24 41 L40 34"/></svg><svg class="ins-tile s badge-view" viewBox="0 0 48 48" role="img" aria-label="Sleeve rating badge, two chevrons"><use href="#i-eagle" x="14" y="-2" width="20" height="20"/><circle cx="24" cy="22" r="3.2" fill="none" stroke="var(--f)" stroke-width="1.6"/><path class="vee" d="M8 28 L24 35 L40 28 M8 34 L24 41 L40 34"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">E-6</span><div><div><span class="rank-title">Petty Officer First Class</span><span class="rank-abbr">PO1</span></div><div class="rank-desc">Leads larger teams and develops future leaders.</div><div class="rank-ins"><span class="collar-view">Perched Eagle and 3 Chevrons</span><span class="badge-view">Perched eagle atop specialty mark and 3 chevrons</span></div></div><svg class="ins-tile s collar-view" viewBox="0 0 48 48" role="img" aria-label="Collar device, eagle over three chevrons"><use href="#i-eagle" x="12" y="-2" width="24" height="24"/><path class="vee" d="M8 23 L24 30 L40 23 M8 30 L24 37 L40 30 M8 37 L24 44 L40 37"/></svg><svg class="ins-tile s badge-view" viewBox="0 0 48 48" role="img" aria-label="Sleeve rating badge, three chevrons"><use href="#i-eagle" x="14" y="-3" width="19" height="19"/><circle cx="24" cy="19" r="3" fill="none" stroke="var(--f)" stroke-width="1.6"/><path class="vee" d="M8 25 L24 32 L40 25 M8 31 L24 38 L40 31 M8 37 L24 44 L40 37"/></svg></li>
+      </ul>
+
+      <div class="rank-group">Chiefs<span>E-7 to E-9 · senior enlisted leaders</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">E-7</span><div><div><span class="rank-title">Chief Petty Officer</span><span class="rank-abbr">CPO</span></div><div class="rank-desc">Recognized rating expert who advises commanders. Making Chief is a major career milestone.</div><div class="rank-ins"><span class="collar-view">Gold Fouled Anchor, Silver Superimposed USN</span><span class="badge-view">Perched eagle atop rocker, specialty mark and 3 chevrons</span></div></div><svg class="ins-tile g collar-view" viewBox="0 0 48 48" role="img" aria-label="Fouled anchor with USN"><use href="#i-anchor"/></svg><svg class="ins-tile g badge-view" viewBox="0 0 48 48" role="img" aria-label="Chief sleeve rating badge"><g style="--f:#d3d9e2;--e:#5c6676"><use href="#i-eagle" x="15" y="5" width="18" height="18"/></g><path class="vee" style="stroke-width:2.2" d="M11 25.5 Q24 20.5 37 25.5"/><circle cx="24" cy="29" r="2.3" fill="none" stroke="var(--f)" stroke-width="1.4"/><path class="vee" style="stroke-width:2.2" d="M11 34 L24 38.5 L37 34 M11 38.2 L24 42.7 L37 38.2 M11 42.4 L24 46.9 L37 42.4"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">E-8</span><div><div><span class="rank-title">Senior Chief Petty Officer</span><span class="rank-abbr">SCPO</span></div><div class="rank-desc">Leads larger teams and programs; advises command leadership.</div><div class="rank-ins"><span class="collar-view">Gold Fouled Anchor, Silver Superimposed USN, &amp; 1 Silver Star</span><span class="badge-view">1 silver star, perched eagle atop rocker, specialty mark and 3 chevrons</span></div></div><svg class="ins-tile g collar-view" viewBox="0 0 48 48" role="img" aria-label="Anchor with one star"><use href="#i-anchor" x="5" y="9" width="38" height="38"/><g style="--f:#d3d9e2;--e:#5c6676"><use href="#i-star" x="19" y="1" width="10" height="10"/></g></svg><svg class="ins-tile g badge-view" viewBox="0 0 48 48" role="img" aria-label="Senior chief sleeve rating badge, one star"><g style="--f:#d3d9e2;--e:#5c6676"><use href="#i-star" x="20" y="0" width="8" height="8"/><use href="#i-eagle" x="15" y="5" width="18" height="18"/></g><path class="vee" style="stroke-width:2.2" d="M11 25.5 Q24 20.5 37 25.5"/><circle cx="24" cy="29" r="2.3" fill="none" stroke="var(--f)" stroke-width="1.4"/><path class="vee" style="stroke-width:2.2" d="M11 34 L24 38.5 L37 34 M11 38.2 L24 42.7 L37 38.2 M11 42.4 L24 46.9 L37 42.4"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">E-9</span><div><div><span class="rank-title">Master Chief Petty Officer</span><span class="rank-abbr">MCPO</span></div><div class="rank-desc">Highest enlisted rank; senior advisor to commanding officers.</div><div class="rank-ins"><span class="collar-view">Gold Fouled Anchor, Silver Superimposed USN, &amp; 2 Silver Stars</span><span class="badge-view">2 silver stars, perched eagle atop rocker, specialty mark and 3 chevrons</span></div></div><svg class="ins-tile g collar-view" viewBox="0 0 48 48" role="img" aria-label="Anchor with two stars"><use href="#i-anchor" x="5" y="9" width="38" height="38"/><g style="--f:#d3d9e2;--e:#5c6676"><use href="#i-star" x="13" y="1" width="10" height="10"/><use href="#i-star" x="25" y="1" width="10" height="10"/></g></svg><svg class="ins-tile g badge-view" viewBox="0 0 48 48" role="img" aria-label="Master chief sleeve rating badge, two stars"><g style="--f:#d3d9e2;--e:#5c6676"><use href="#i-star" x="15.5" y="0" width="8" height="8"/><use href="#i-star" x="24.5" y="0" width="8" height="8"/><use href="#i-eagle" x="15" y="5" width="18" height="18"/></g><path class="vee" style="stroke-width:2.2" d="M11 25.5 Q24 20.5 37 25.5"/><circle cx="24" cy="29" r="2.3" fill="none" stroke="var(--f)" stroke-width="1.4"/><path class="vee" style="stroke-width:2.2" d="M11 34 L24 38.5 L37 34 M11 38.2 L24 42.7 L37 38.2 M11 42.4 L24 46.9 L37 42.4"/></svg></li>
+      </ul>
+
+      <p class="note">Sailors work in a rating (job specialty), set after boot camp and job training. Rank is your authority level; rate is your job. Special Warfare Operator is the rating SO, so a Petty Officer Second Class in that rating is written SO2. Special E-9 billets: Command Master Chief and Fleet/Force Master Chief wear 2 silver stars on the anchor, and the Master Chief Petty Officer of the Navy wears 3.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Officer Ranks</div>
+      <div class="card-sub">Commissioned by the President · most start after a bachelor's degree through OCS, the Naval Academy or NROTC</div>
+    </div>
+    <div class="card-body">
+      <div class="rank-group">Junior Officers<span>O-1 to O-3</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">O-1</span><div><div><span class="rank-title">Ensign</span><span class="rank-abbr">ENS</span></div><div class="rank-desc">First commissioned officer rank; begins leading Sailors.</div><div class="rank-ins">1 Gold Bar</div></div><svg class="ins-tile g" viewBox="0 0 48 48" role="img" aria-label="Gold bar"><rect class="fe" x="7" y="19" width="34" height="10" rx="1.5"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-2</span><div><div><span class="rank-title">Lieutenant Junior Grade</span><span class="rank-abbr">LTJG</span></div><div class="rank-desc">Expands leadership and operational responsibility.</div><div class="rank-ins">1 Silver Bar</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Silver bar"><rect class="fe" x="7" y="19" width="34" height="10" rx="1.5"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-3</span><div><div><span class="rank-title">Lieutenant</span><span class="rank-abbr">LT</span></div><div class="rank-desc">Leads divisions and critical operations; mentors junior officers.</div><div class="rank-ins">2 Silver Bars</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Two silver bars"><rect class="fe" x="7" y="13" width="34" height="10" rx="1.5"/><rect class="fe" x="7" y="26" width="34" height="10" rx="1.5"/></svg></li>
+      </ul>
+
+      <div class="rank-group">Senior Officers<span>O-4 to O-6</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">O-4</span><div><div><span class="rank-title">Lieutenant Commander</span><span class="rank-abbr">LCDR</span></div><div class="rank-desc">Senior roles aboard ships, submarines, squadrons and shore commands.</div><div class="rank-ins">1 Gold Oak Leaf</div></div><svg class="ins-tile g" viewBox="0 0 48 48" role="img" aria-label="Gold oak leaf"><use href="#i-leaf"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-5</span><div><div><span class="rank-title">Commander</span><span class="rank-abbr">CDR</span></div><div class="rank-desc">Leads major departments, squadrons or activities.</div><div class="rank-ins">1 Silver Oak Leaf</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Silver oak leaf"><use href="#i-leaf"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-6</span><div><div><span class="rank-title">Captain</span><span class="rank-abbr">CAPT</span></div><div class="rank-desc">Holds major commands such as warships, wings or installations.</div><div class="rank-ins">1 Silver Spread Eagle</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Silver eagle"><use href="#i-eagle"/></svg></li>
+      </ul>
+
+      <div class="rank-group">Flag Officers<span>O-7 to O-10</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">O-7</span><div><div><span class="rank-title">Rear Admiral (Lower Half)</span><span class="rank-abbr">RDML</span></div><div class="rank-desc">Oversees large organizations and coordinates across units.</div><div class="rank-ins">1 Silver Star</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="One star"><use href="#i-star" x="14" y="14" width="20" height="20"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-8</span><div><div><span class="rank-title">Rear Admiral (Upper Half)</span><span class="rank-abbr">RADM</span></div><div class="rank-desc">Directs major operational organizations and strategic leadership.</div><div class="rank-ins">2 Silver Stars</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Two stars"><use href="#i-star" x="6" y="15" width="17" height="17"/><use href="#i-star" x="25" y="15" width="17" height="17"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-9</span><div><div><span class="rank-title">Vice Admiral</span><span class="rank-abbr">VADM</span></div><div class="rank-desc">Oversees major commands and influences fleet-wide operations.</div><div class="rank-ins">3 Silver Stars</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Three stars"><use href="#i-star" x="2" y="17" width="14" height="14"/><use href="#i-star" x="17" y="17" width="14" height="14"/><use href="#i-star" x="32" y="17" width="14" height="14"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">O-10</span><div><div><span class="rank-title">Admiral</span><span class="rank-abbr">ADM</span></div><div class="rank-desc">Highest active duty rank; strategic leadership for fleets and commands.</div><div class="rank-ins">4 Silver Stars</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Four stars"><use href="#i-star" x="2" y="18" width="10.5" height="10.5"/><use href="#i-star" x="13" y="18" width="10.5" height="10.5"/><use href="#i-star" x="24" y="18" width="10.5" height="10.5"/><use href="#i-star" x="35" y="18" width="10.5" height="10.5"/></svg></li>
+      </ul>
+
+      <div class="rank-group">Warrant Officers<span>W-1 to W-5 · technical experts who advanced from the enlisted ranks</span></div>
+      <ul class="rank-list">
+        <li class="rank-row"><span class="rank-grade">W-1</span><div><div><span class="rank-title">Warrant Officer 1</span><span class="rank-abbr">WO1</span></div><div class="rank-desc">Entry point to the warrant path; applies enlisted experience to technical work.</div><div class="rank-ins">Gold bar, blue enamel, one break</div></div><svg class="ins-tile g" viewBox="0 0 48 48" role="img" aria-label="Warrant Officer 1 bar"><rect class="fe" x="19" y="7" width="10" height="34" rx="1"/><rect x="21" y="9" width="6" height="12" fill="#2b5db0"/><rect x="21" y="27" width="6" height="12" fill="#2b5db0"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">W-2</span><div><div><span class="rank-title">Chief Warrant Officer 2</span><span class="rank-abbr">CWO2</span></div><div class="rank-desc">Technical leader who oversees programs and advises on systems.</div><div class="rank-ins">Gold bar, blue enamel, two breaks</div></div><svg class="ins-tile g" viewBox="0 0 48 48" role="img" aria-label="Chief Warrant Officer 2 bar"><rect class="fe" x="19" y="7" width="10" height="34" rx="1"/><rect x="21" y="9" width="6" height="7.3" fill="#2b5db0"/><rect x="21" y="20.3" width="6" height="7.3" fill="#2b5db0"/><rect x="21" y="31.7" width="6" height="7.3" fill="#2b5db0"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">W-3</span><div><div><span class="rank-title">Chief Warrant Officer 3</span><span class="rank-abbr">CWO3</span></div><div class="rank-desc">Manages larger programs and complex technical challenges.</div><div class="rank-ins">Silver bar, blue enamel, one break</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Chief Warrant Officer 3 bar"><rect class="fe" x="19" y="7" width="10" height="34" rx="1"/><rect x="21" y="9" width="6" height="12" fill="#2b5db0"/><rect x="21" y="27" width="6" height="12" fill="#2b5db0"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">W-4</span><div><div><span class="rank-title">Chief Warrant Officer 4</span><span class="rank-abbr">CWO4</span></div><div class="rank-desc">Recognized authority in the specialty who influences standards and policy.</div><div class="rank-ins">Silver bar, blue enamel, two breaks</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Chief Warrant Officer 4 bar"><rect class="fe" x="19" y="7" width="10" height="34" rx="1"/><rect x="21" y="9" width="6" height="7.3" fill="#2b5db0"/><rect x="21" y="20.3" width="6" height="7.3" fill="#2b5db0"/><rect x="21" y="31.7" width="6" height="7.3" fill="#2b5db0"/></svg></li>
+        <li class="rank-row"><span class="rank-grade">W-5</span><div><div><span class="rank-title">Chief Warrant Officer 5</span><span class="rank-abbr">CWO5</span></div><div class="rank-desc">Highest technical leadership rank; senior advisor on long-term capabilities.</div><div class="rank-ins">Silver bar with one blue stripe</div></div><svg class="ins-tile s" viewBox="0 0 48 48" role="img" aria-label="Chief Warrant Officer 5 bar"><rect class="fe" x="19" y="7" width="10" height="34" rx="1"/><rect x="22.5" y="9" width="3" height="30" fill="#2b5db0"/></svg></li>
+      </ul>
+
+      <p class="note">Officers hold ranks but no rates. They belong to communities such as aviation, surface warfare, submarines or medical service. A prior enlisted Sailor who becomes an officer typically starts as an Ensign but keeps the experience.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">Recognition</div>
+      <div class="card-sub">Awards and decorations, listed roughly in order of precedence (highest first)</div>
+    </div>
+    <div class="card-body">
+      <div class="rank-group">Valor and Heroism</div>
+      <ul class="award-list">
+        <li class="award"><div class="award-name">Medal of Honor</div><div class="award-desc">The nation's highest award for valor in combat.</div></li>
+        <li class="award"><div class="award-name">Navy Cross</div><div class="award-desc">The Navy's second-highest award for valor.</div></li>
+        <li class="award"><div class="award-name">Silver Star</div><div class="award-desc">Gallantry in action against an enemy.</div></li>
+        <li class="award"><div class="award-name">Bronze Star Medal</div><div class="award-desc">Heroic or meritorious service in operations. A bronze “V” device marks valor.</div></li>
+        <li class="award"><div class="award-name">Purple Heart</div><div class="award-desc">Wounded or killed in action against an enemy.</div></li>
+        <li class="award"><div class="award-name">Navy and Marine Corps Medal</div><div class="award-desc">Acts of heroism not involving actual conflict with an opposing armed force.</div></li>
+      </ul>
+
+      <div class="rank-group">Meritorious Service and Achievement</div>
+      <ul class="award-list">
+        <li class="award"><div class="award-name">Distinguished Service Medal</div><div class="award-desc">Exceptionally meritorious service in a duty of great responsibility. Typically senior leaders.</div></li>
+        <li class="award"><div class="award-name">Legion of Merit</div><div class="award-desc">Exceptionally meritorious conduct in outstanding service.</div></li>
+        <li class="award"><div class="award-name">Meritorious Service Medal</div><div class="award-desc">Outstanding non-combat meritorious achievement or service.</div></li>
+        <li class="award"><div class="award-name">Navy and Marine Corps Commendation Medal</div><div class="award-desc">Heroic or meritorious achievement or service. A bronze “V” device denotes valor.</div></li>
+        <li class="award"><div class="award-name">Navy and Marine Corps Achievement Medal</div><div class="award-desc">Meritorious service or achievement, a step below the Commendation Medal. Often earned by junior Sailors.</div></li>
+        <li class="award"><div class="award-name">Combat Action Ribbon</div><div class="award-desc">Personally taking part in ground or surface combat under fire.</div></li>
+      </ul>
+
+      <div class="rank-group">Unit Awards</div>
+      <ul class="award-list">
+        <li class="award"><div class="award-name">Presidential Unit Citation</div><div class="award-desc">Extraordinary heroism by a whole unit in action.</div></li>
+        <li class="award"><div class="award-name">Navy Unit Commendation</div><div class="award-desc">Valorous or meritorious unit achievement.</div></li>
+        <li class="award"><div class="award-name">Meritorious Unit Commendation</div><div class="award-desc">Meritorious unit service over a period of time.</div></li>
+        <li class="award"><div class="award-name">Navy “E” Ribbon</div><div class="award-desc">Battle Efficiency award for top-performing ships and units.</div></li>
+      </ul>
+
+      <div class="rank-group">Service Awards</div>
+      <ul class="award-list">
+        <li class="award"><div class="award-name">Navy Good Conduct Medal</div><div class="award-desc">Enlisted Sailors with a record of good conduct over a qualifying period of service.</div></li>
+        <li class="award"><div class="award-name">Campaign, deployment and service ribbons</div><div class="award-desc">Marks time served, deployments and participation in specific operations.</div></li>
+      </ul>
+
+      <div class="rank-group">Qualification Insignia<span>for SO candidates</span></div>
+      <ul class="award-list">
+        <li class="award"><div class="award-name">SEAL Trident (Special Warfare insignia)</div><div class="award-desc">Worn by SEALs after completing BUD/S and SEAL Qualification Training.</div></li>
+        <li class="award"><div class="award-name">Warfare specialist insignia</div><div class="award-desc">Enlisted Surface, Aviation and Submarine Warfare pins show a Sailor has qualified in that community.</div></li>
+      </ul>
+    </div>
+  </div>
+
+</section>
+
+<!-- FLASHCARDS -->
+<section class="panel" id="panel-flash" role="tabpanel" aria-labelledby="tab-flash" hidden>
+  <div class="fc-controls">
+    <div class="fc-seg" role="group" aria-label="Deck">
+      <button type="button" class="fc-segbtn" data-deck="E-" aria-pressed="true">Enlisted</button>
+      <button type="button" class="fc-segbtn" data-deck="O-" aria-pressed="false">Officers</button>
+      <button type="button" class="fc-segbtn" data-deck="W-" aria-pressed="false">Warrant</button>
+      <button type="button" class="fc-segbtn" data-deck="awards" aria-pressed="false">Awards</button>
+      <button type="button" class="fc-segbtn" data-deck="orders" aria-pressed="false">General Orders</button>
+      <button type="button" class="fc-segbtn" data-deck="all" aria-pressed="false">All minus awards</button>
+      <button type="button" class="fc-segbtn" data-deck="full" aria-pressed="false">All</button>
+    </div>
+  </div>
+  <div class="fc-count" id="fc-count" aria-live="polite"></div>
+  <div class="fc-stage" id="fc-stage" tabindex="0" role="button" aria-label="Flashcard. Tap to flip."></div>
+  <div class="fc-hint">Tap the card to flip it. Swipe right or tap “Got it” to remove the card. Swipe left or tap “Continue” to send it to the back. On a keyboard: space flips, → Got it, ← Continue.</div>
+  <div class="fc-actions">
+    <button type="button" class="fc-btn" id="fc-again">Continue</button>
+    <button type="button" class="fc-btn primary" id="fc-got">Got it</button>
+    <button type="button" class="fc-btn minor" id="fc-shuffle">Shuffle</button>
+    <button type="button" class="fc-btn minor" id="fc-restart">Restart</button>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var names = tabs.map(function (t) { return t.getAttribute('data-tab'); });
+
+  function show(name, focus) {
+    if (names.indexOf(name) < 0) name = names[0];
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById('panel-' + t.getAttribute('data-tab')).hidden = !on;
+      if (on && focus) t.focus();
+    });
+    try { history.replaceState(null, '', '#' + name); } catch (e) { try { location.hash = name; } catch (e2) {} }
+    try { localStorage.setItem('sw-binder-tab', name); } catch (e) {}
+  }
+
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(t.getAttribute('data-tab')); window.scrollTo(0, 0); });
+    t.addEventListener('keydown', function (ev) {
+      var j = null;
+      if (ev.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      if (ev.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null) { ev.preventDefault(); show(names[j], true); }
+    });
+  });
+
+  var start = (location.hash || '').replace('#', '');
+  if (names.indexOf(start) < 0) {
+    try { start = localStorage.getItem('sw-binder-tab') || names[0]; } catch (e) { start = names[0]; }
+  }
+  var rankPanel = document.getElementById('panel-ranks');
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.seg-btn'));
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (rankPanel) rankPanel.setAttribute('data-view', b.getAttribute('data-view'));
+      segBtns.forEach(function (o) { o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+    });
+  });
+
+  show(start);
+})();
+</script>
+
+<script>
+(function () {
+  var root = document.getElementById('panel-flash');
+  if (!root) return;
+  var stage = document.getElementById('fc-stage');
+  var countEl = document.getElementById('fc-count');
+  var deckBtns = [].slice.call(root.querySelectorAll('[data-deck]'));
+  var st = { deck: 'E-', queue: [], total: 0, flipped: false };
+
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function mk(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+  }
+  function pick(c) { c.mode = Math.random() < 0.5 ? 'pic' : 'rank'; }
+  function rankCards(prefix) {
+    var out = [];
+    [].forEach.call(document.querySelectorAll('#panel-ranks .rank-row'), function (row) {
+      var g = txt(row.querySelector('.rank-grade'));
+      if (g.indexOf(prefix) !== 0 || g === 'E-1') return;
+      var ins = row.querySelector('.rank-ins');
+      var collarSpan = ins && ins.querySelector('.collar-view');
+      var badgeSpan = ins && ins.querySelector('.badge-view');
+      out.push({
+        kind: 'rank', grade: g,
+        title: txt(row.querySelector('.rank-title')),
+        abbr: txt(row.querySelector('.rank-abbr')),
+        ins: txt(collarSpan || ins),
+        badgeText: txt(badgeSpan),
+        collar: row.querySelector('svg.ins-tile:not(.badge-view), .ins-none:not(.badge-view)'),
+        badge: row.querySelector('svg.ins-tile.badge-view')
+      });
+    });
+    return out;
+  }
+  function awardCards() {
+    var out = [];
+    [].forEach.call(document.querySelectorAll('#panel-ranks .award'), function (a) {
+      out.push({ kind: 'award', name: txt(a.querySelector('.award-name')), desc: txt(a.querySelector('.award-desc')) });
+    });
+    return out;
+  }
+  function orderCards() {
+    var out = [];
+    [].forEach.call(document.querySelectorAll('#panel-orders .order'), function (o) {
+      out.push({ kind: 'order', num: txt(o.querySelector('.order-num')), text: txt(o.querySelector('.order-text')) });
+    });
+    return out;
+  }
+  function tile(node, label) {
+    var f = mk('figure', 'fc-tile');
+    f.appendChild(node.cloneNode(true));
+    f.appendChild(mk('figcaption', '', label));
+    return f;
+  }
+  function tiles(c, both) {
+    var box = mk('div', 'fc-tiles');
+    if (c.collar) box.appendChild(tile(c.collar, both && c.badge ? 'Collar' : 'Insignia'));
+    if (both && c.badge) box.appendChild(tile(c.badge, 'Sleeve badge'));
+    return box;
+  }
+  function render() {
+    stage.textContent = '';
+    if (!st.queue.length) {
+      countEl.textContent = '0 left of ' + st.total;
+      stage.appendChild(mk('div', 'fc-big', 'Deck complete'));
+      stage.appendChild(mk('div', 'fc-sub', 'All ' + st.total + ' cards done. Tap Restart to go again.'));
+      return;
+    }
+    countEl.textContent = st.queue.length + ' left of ' + st.total;
+    var c = st.queue[0], back = st.flipped;
+    if (c.kind === 'order') {
+      if (c.mode === 'pic') {
+        if (!back) {
+          stage.appendChild(mk('div', 'fc-prompt', 'Recite it'));
+          stage.appendChild(mk('div', 'fc-big', 'General Order ' + c.num));
+        } else {
+          stage.appendChild(mk('div', 'fc-prompt', 'General Order ' + c.num));
+          stage.appendChild(mk('div', 'fc-text', c.text));
+        }
+      } else {
+        if (!back) {
+          stage.appendChild(mk('div', 'fc-prompt', 'Which General Order?'));
+          stage.appendChild(mk('div', 'fc-text', c.text));
+        } else {
+          stage.appendChild(mk('div', 'fc-prompt', 'Answer'));
+          stage.appendChild(mk('div', 'fc-big', 'General Order ' + c.num));
+          stage.appendChild(mk('div', 'fc-text', c.text));
+        }
+      }
+      return;
+    }
+    if (c.kind === 'award') {
+      if (!back) {
+        stage.appendChild(mk('div', 'fc-prompt', 'Which award?'));
+        stage.appendChild(mk('div', 'fc-text', c.desc));
+      } else {
+        stage.appendChild(mk('div', 'fc-prompt', 'Answer'));
+        stage.appendChild(mk('div', 'fc-big', c.name));
+        stage.appendChild(mk('div', 'fc-sub', c.desc));
+      }
+      return;
+    }
+    if (c.mode === 'pic') {
+      if (!back) {
+        stage.appendChild(mk('div', 'fc-prompt', 'What rank is this?'));
+        stage.appendChild(tiles(c, false));
+      } else {
+        stage.appendChild(mk('div', 'fc-prompt', c.grade));
+        stage.appendChild(mk('div', 'fc-big', c.title + (c.abbr ? ' (' + c.abbr + ')' : '')));
+        stage.appendChild(mk('div', 'fc-text', c.ins));
+        if (c.badgeText) stage.appendChild(mk('div', 'fc-sub', 'Sleeve badge: ' + c.badgeText));
+        stage.appendChild(tiles(c, true));
+      }
+    } else {
+      if (!back) {
+        stage.appendChild(mk('div', 'fc-prompt', c.grade + (c.abbr ? ' · ' + c.abbr : '')));
+        stage.appendChild(mk('div', 'fc-big', c.title));
+        stage.appendChild(mk('div', 'fc-sub', 'What does the insignia look like?'));
+      } else {
+        stage.appendChild(mk('div', 'fc-prompt', 'Insignia'));
+        stage.appendChild(mk('div', 'fc-text', c.ins));
+        if (c.badgeText) stage.appendChild(mk('div', 'fc-sub', 'Sleeve badge: ' + c.badgeText));
+        stage.appendChild(tiles(c, true));
+      }
+    }
+  }
+  function load(doShuffle) {
+    var cards;
+    if (st.deck === 'awards') cards = awardCards();
+    else if (st.deck === 'orders') cards = orderCards();
+    else if (st.deck === 'full') cards = rankCards('E-').concat(rankCards('O-'), rankCards('W-'), orderCards(), awardCards());
+    else if (st.deck === 'all') cards = rankCards('E-').concat(rankCards('O-'), rankCards('W-'), orderCards());
+    else cards = rankCards(st.deck);
+    st.total = cards.length;
+    cards.forEach(pick);
+    st.queue = cards.slice();
+    if (doShuffle) shuffle(st.queue);
+    st.flipped = false;
+    render();
+  }
+  function press(btns, attr, val) {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); });
+  }
+  deckBtns.forEach(function (b) {
+    b.addEventListener('click', function () { st.deck = b.getAttribute('data-deck'); press(deckBtns, 'data-deck', st.deck); load(false); });
+  });
+  function flip() {
+    if (busy || !st.queue.length) return;
+    if (!stage.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { st.flipped = !st.flipped; render(); return; }
+    busy = true;
+    var P = 'perspective(1100px) ';
+    var a1 = stage.animate([{ transform: P + 'rotateY(0deg)' }, { transform: P + 'rotateY(90deg)' }], { duration: 130, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    a1.onfinish = function () {
+      st.flipped = !st.flipped; render();
+      a1.cancel();
+      var a2 = stage.animate([{ transform: P + 'rotateY(-90deg)' }, { transform: P + 'rotateY(0deg)' }], { duration: 170, easing: 'cubic-bezier(0,0,.2,1)' });
+      a2.onfinish = function () { busy = false; };
+    };
+  }
+  var swiped = false;
+  stage.addEventListener('click', function () { if (swiped) { swiped = false; return; } flip(); });
+  stage.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); flip(); }
+  });
+  function gotIt() { if (st.queue.length) { st.queue.shift(); st.flipped = false; render(); enter(); } }
+  function again() { if (st.queue.length) { var m = st.queue.shift(); pick(m); st.queue.push(m); st.flipped = false; render(); enter(); } }
+  document.getElementById('fc-got').addEventListener('click', function () { fly(0, 1); });
+  document.getElementById('fc-again').addEventListener('click', function () { fly(0, -1); });
+
+  /* card motion: new card eases in, old card flies off */
+  var busy = false;
+  function enter() {
+    if (!stage.animate) return;
+    stage.animate([{ opacity: 0, transform: 'scale(.95)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
+  function fly(dx, dir) {
+    if (busy || !st.queue.length) return;
+    busy = true;
+    stage.style.transition = 'transform .2s cubic-bezier(.4,0,.8,.6), opacity .2s ease-in';
+    stage.style.transform = 'translate3d(' + (dir * 130) + '%,0,0) rotate(' + (dir * 12) + 'deg)';
+    stage.style.opacity = '0';
+    setTimeout(function () { resetCard(); if (dir > 0) gotIt(); else again(); busy = false; }, 200);
+  }
+
+  /* swipe: right = Got it, left = Continue */
+  var sx = null, sy = 0, dragging = false, t0 = 0, raf = 0, pendingDx = 0;
+  function resetCard() {
+    stage.style.transition = 'none'; stage.style.transform = ''; stage.style.opacity = '';
+    void stage.offsetWidth; stage.style.transition = '';
+  }
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (busy) return;
+    sx = e.clientX; sy = e.clientY; dragging = false; t0 = Date.now();
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!dragging && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+      dragging = true;
+      try { stage.setPointerCapture(e.pointerId); } catch (x) {}
+    }
+    if (dragging) {
+      pendingDx = dx;
+      if (!raf) raf = requestAnimationFrame(function () {
+        raf = 0;
+        stage.style.transition = 'none';
+        stage.style.transform = 'translate3d(' + pendingDx + 'px,0,0) rotate(' + (pendingDx / 40) + 'deg)';
+        stage.style.opacity = String(Math.max(0.5, 1 - Math.abs(pendingDx) / 500));
+      });
+    }
+  });
+  stage.addEventListener('pointerup', function (e) {
+    if (sx === null) return;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    var dx = e.clientX - sx, was = dragging;
+    sx = null; dragging = false;
+    if (!was) return;
+    swiped = true; setTimeout(function () { swiped = false; }, 60);
+    var fast = Math.abs(dx) > 30 && Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.5;
+    if ((Math.abs(dx) > 80 || fast) && st.queue.length) {
+      fly(dx, dx > 0 ? 1 : -1);
+    } else {
+      stage.style.transition = '';
+      stage.style.transform = '';
+      stage.style.opacity = '';
+    }
+  });
+  stage.addEventListener('pointercancel', function () { sx = null; dragging = false; if (raf) { cancelAnimationFrame(raf); raf = 0; } stage.style.transition = ''; stage.style.transform = ''; stage.style.opacity = ''; });
+  document.addEventListener('keydown', function (ev) {
+    if (root.hidden || (ev.target.classList && ev.target.classList.contains('tab'))) return;
+    if (ev.key === 'ArrowRight') { ev.preventDefault(); fly(0, 1); }
+    else if (ev.key === 'ArrowLeft') { ev.preventDefault(); fly(0, -1); }
+  });
+  document.getElementById('fc-shuffle').addEventListener('click', function () { shuffle(st.queue); st.flipped = false; render(); });
+  document.getElementById('fc-restart').addEventListener('click', function () { load(false); });
+  load(false);
+})();
+</script>
+
+</body>
+</html>
